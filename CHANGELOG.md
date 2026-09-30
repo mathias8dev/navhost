@@ -1,3 +1,8 @@
+## 0.3.3
+
+- Preserve page, bottom-sheet, and dialog results on Flutter 3.44 when `onDidRemovePage` runs before the `Route.popped` callbacks. Route removal still synchronizes the stack, but the route owns completion of its result.
+- Add regression tests for externally popped pages, sheets, and dialogs, covering returned values and cancellation. Verified on Flutter 3.41.5 and 3.44.9.
+
 ## 0.3.2
 
 - Fix declarative page removal so navigation started immediately after awaiting a bottom sheet or dialog result keeps the newly pushed route.
