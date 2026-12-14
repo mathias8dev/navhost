@@ -6,10 +6,7 @@ part of 'nav_controller.dart';
 class _NavHostScope extends InheritedWidget {
   final _NavHostState _state;
 
-  const _NavHostScope({
-    required _NavHostState state,
-    required super.child,
-  }) : _state = state;
+  const _NavHostScope(this._state, {required super.child});
 
   @override
   bool updateShouldNotify(_NavHostScope old) => false;
@@ -143,7 +140,7 @@ class _NavHostState extends State<NavHost> {
   @override
   Widget build(BuildContext context) {
     return _NavHostScope(
-      state: this,
+      this,
       child: PopScope(
         canPop: !_effectiveCanPop,
         onPopInvokedWithResult: (didPop, _) {

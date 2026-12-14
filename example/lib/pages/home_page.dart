@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:navhost/navhost.dart';
 
 final List<String> items = List.generate(10, (i) => 'Item ${i + 1}');

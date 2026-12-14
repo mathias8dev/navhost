@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost/navhost.dart';
 
@@ -33,17 +33,34 @@ void main() {
         initialRoute: '/',
         routes: [
           NavRoute('/', (p, q) => const Text('Home')),
-          NavRoute('/sheet', (p, q) => const Text('Sheet')),
+          NavRoute(
+            '/sheet',
+            (_, _) => Builder(
+              builder: (context) => TextField(
+                decoration: InputDecoration(
+                  labelText: MaterialLocalizations.of(context)
+                      .cancelButtonLabel,
+                ),
+              ),
+            ),
+          ),
         ],
       );
       await tester.pumpWidget(
-        MaterialApp(home: NavHost(navController: nav)),
+        MaterialApp(
+          locale: const Locale('fr'),
+          supportedLocales: const [Locale('fr')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: NavHost(navController: nav),
+        ),
       );
       await tester.pumpAndSettle();
 
       final future = nav.showBottomSheet<int>('/sheet');
       await tester.pumpAndSettle();
-      expect(find.text('Sheet'), findsOneWidget);
+      expect(find.text('Annuler'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'NavHost');
+      expect(find.text('NavHost'), findsOneWidget);
 
       nav.pop(42);
       await tester.pumpAndSettle();

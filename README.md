@@ -67,12 +67,20 @@ A Compose-inspired declarative navigation wrapper for Flutter's Navigator 2.0.
 
 ```yaml
 dependencies:
-  navhost: ^latest
+  navhost: ^1.0.0
+  material_ui: ^1.13.0
 ```
 
 ```dart
+import 'package:material_ui/material_ui.dart';
 import 'package:navhost/navhost.dart';
 ```
+
+NavHost 1.x uses the standalone Material library for its pages, dialogs and
+bottom sheets. Use `MaterialApp` and Material widgets from `material_ui` in
+your host. Flutter 3.47 and Dart 3.13 are the minimum SDK versions. For an
+app that uses the SDK's `package:flutter/material.dart`, use `navhost: ^0.3.3`.
+See the [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
 
 ## Usage
 
