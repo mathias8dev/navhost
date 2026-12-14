@@ -233,10 +233,10 @@ class NavController extends ChangeNotifier {
     final index = _stack.indexOf(routeEntryPage.entry);
     if (index == -1) return;
 
-    final removed = _stack.removeAt(index);
-    if (removed.completer != null && !removed.completer!.isCompleted) {
-      removed.completer!.complete(null);
-    }
+    // Route.popped forwards the actual result to the entry's completer.
+    // Flutter can invoke onDidRemovePage before that future's callbacks run;
+    // completing here would replace a successful pop result with null.
+    _stack.removeAt(index);
     notifyListeners();
   }
 
