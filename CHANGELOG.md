@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Changed
+
+- Use standalone `material_ui` for Material pages, dialogs and bottom sheets.
+  Hosts use `MaterialApp` from `material_ui`; hosts using the SDK Material
+  library can stay on NavHost 0.3.x.
+- Require Flutter 3.47 and Dart 3.13, the minimum SDKs supported by `material_ui`.
+  Develop and test with Flutter 3.50.3.
+
 ## 0.3.3
 
 - Preserve page, bottom-sheet, and dialog results on Flutter 3.44 when `onDidRemovePage` runs before the `Route.popped` callbacks. Route removal still synchronizes the stack, but the route owns completion of its result.

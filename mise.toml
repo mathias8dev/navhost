@@ -1,5 +1,6 @@
 [tools]
 python = "3.12.12"
+flutter = "3.50.3"
 
 [tasks."release:prepare"]
 description = "Prepare the reviewed semantic release"
