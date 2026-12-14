@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
 ### Changed
 
 - Use standalone `material_ui` for Material pages, dialogs and bottom sheets.
@@ -7,6 +9,14 @@
   library can stay on NavHost 0.3.x.
 - Require Flutter 3.47 and Dart 3.13, the minimum SDKs supported by `material_ui`.
   Develop and test with Flutter 3.50.3.
+
+### Breaking changes
+
+- **navhost**: migrate routes to standalone Material — NavHost hosts must use MaterialApp from material_ui with Flutter >=3.47 and Dart >=3.13. (`28d0ebaa`)
+
+### Added
+
+- **release**: standardize reviewed semantic releases (`109d03df`)
 
 ## 0.3.3
 
