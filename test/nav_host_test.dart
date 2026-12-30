@@ -759,6 +759,47 @@ void main() {
       expect(nav.backStack.length, 1);
     });
 
+    testWidgets('router reports query changes and restores browser locations',
+        (tester) async {
+      final initial =
+          RouteInformation(uri: Uri.parse('/item/42?ref=email&page=2'));
+      final history = PlatformRouteInformationProvider(
+        initialRouteInformation: initial,
+      );
+      final nav = NavController(routes: [
+        NavRoute('/item/:id',
+            (path, query) => Text("${path['id']} from ${query['ref']}")),
+      ]);
+      addTearDown(history.dispose);
+      addTearDown(nav.dispose);
+      addTearDown(nav.delegate.dispose);
+      await tester.pumpWidget(MaterialApp.router(
+        routeInformationProvider: history,
+        routeInformationParser: nav.parser,
+        routerDelegate: nav.delegate,
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('42 from email'), findsOneWidget);
+      expect(nav.currentPath, '/item/42');
+      expect(history.value.uri, initial.uri);
+
+      final updated = Uri(path: '/item/42', queryParameters: {'ref': 'été & +'});
+      nav.switchTo(updated.toString());
+      await tester.pumpAndSettle();
+      expect(find.text('42 from été & +'), findsOneWidget);
+      expect(history.value.uri, updated);
+
+      await history.didPushRouteInformation(initial);
+      await tester.pumpAndSettle();
+      expect(find.text('42 from email'), findsOneWidget);
+      expect(nav.currentEntry.queryParams['page'], '2');
+      expect(history.value.uri, initial.uri);
+
+      nav.switchTo('/item/42');
+      await tester.pumpAndSettle();
+      expect(history.value.uri.toString(), '/item/42');
+    });
+
     testWidgets('external unknown route renders default not found',
         (tester) async {
       final nav = NavController(

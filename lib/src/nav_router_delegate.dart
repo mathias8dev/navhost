@@ -17,7 +17,7 @@ class _NavRouterDelegate extends RouterDelegate<String>
   }
 
   @override
-  String get currentConfiguration => controller.currentPath;
+  String get currentConfiguration => controller._stack.last.location;
 
   @override
   Future<void> setInitialRoutePath(String configuration) async {

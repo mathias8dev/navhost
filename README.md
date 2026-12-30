@@ -205,6 +205,8 @@ NavRoute('/detail', (params, queryParams) =>
 nav.navigate('/detail?ref=email&page=2');
 
 // Access via back stack entry
+nav.currentPath;              // "/detail"
+nav.currentEntry.location;    // "/detail?ref=email&page=2"
 nav.currentEntry.queryParams; // {ref: "email", page: "2"}
 ```
 
@@ -593,7 +595,7 @@ final _navController = NavController(
 );
 ```
 
-Opening `https://example.com/item/42?ref=email` navigates to `DetailPage(id: '42', ref: 'email')` with the initial route underneath in the back stack, so the back button takes the user to `/`. Query parameters are fully preserved from the deep link URL.
+Opening `https://example.com/item/42?ref=email` replaces the stack with `DetailPage(id: '42', ref: 'email')`. The delegate reports the full location to Flutter's Router, so the browser keeps the query parameters even when only the query changes.
 
 ### Android setup
 
