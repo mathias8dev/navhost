@@ -1,5 +1,14 @@
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
+### Fixed
+
+- Preserve query parameters in browser history when opening a deep link,
+  changing only the query or restoring a previous location. The standard
+  router delegate now reports the full location. `currentPath` continues
+  to return the path alone.
+
 ## [1.0.0] - 2026-12-14
 
 ### Changed
