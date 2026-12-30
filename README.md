@@ -67,7 +67,7 @@ A Compose-inspired declarative navigation wrapper for Flutter's Navigator 2.0.
 
 ```yaml
 dependencies:
-  navhost: ^1.0.0
+  navhost: ^1.0.1
   material_ui: ^1.13.0
 ```
 
